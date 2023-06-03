@@ -9,16 +9,16 @@ public class Deck {
     public Deck(){
         cards = new ArrayList<>();
         for(int i=0;i <13; i++) {
-            cards.add(new Card(i, Suit.HUKUM));
+            cards.add(new Card(i+1, Suit.HUKUM));
         }
         for(int i=13;i <26; i++) {
-            cards.add(new Card(i, Suit.PAAN));
+            cards.add(new Card(i-12, Suit.PAAN));
         }
         for(int i=26;i <39; i++) {
-            cards.add(new Card(i, Suit.CHIDI));
+            cards.add(new Card(i-25, Suit.CHIDI));
         }
         for(int i=39;i <52; i++) {
-            cards.add(new Card(i, Suit.EENT));
+            cards.add(new Card(i-38, Suit.EENT));
         }
     }
 
@@ -43,12 +43,5 @@ public class Deck {
             remainingCards.add(this.cards.get(i));
         }
         return remainingCards;
-    }
-
-    public static void printListOfCards(ArrayList<Card> cards){
-        for (int i=0;i<cards.size(); i++){
-            System.out.print(cards.get(i).getNumber() + cards.get(i).getSuit().toString());
-        }
-        System.out.println("");
     }
 }
