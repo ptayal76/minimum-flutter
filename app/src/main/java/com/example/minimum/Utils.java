@@ -47,7 +47,7 @@ public class Utils {
     }
 
     public static boolean isSeries(ArrayList<Card> turn){
-        if(turn.size() < 3)
+        if(turn.size() < 3 || turn.size() > 13)
             return false;
         ArrayList<Card> withoutSpecialCards = new ArrayList<>();
         int n = turn.size();
@@ -81,5 +81,105 @@ public class Utils {
             System.out.print(cards.get(i).getNumber() + cards.get(i).getSuit().getShortNotation() + " ");
         }
         System.out.println("");
+    }
+
+    public ArrayList<ArrayList<Integer> > getAllSeriesOfSize(int size) {
+        ArrayList<ArrayList<Integer> > allSeries = new ArrayList<>();
+        if (size<3 || size>13)
+            return allSeries;
+        ArrayList<Integer> firstSeries = new ArrayList<>();
+        for(int i=1;i<=size;i++){
+            firstSeries.add(i);
+        }
+        allSeries.add(firstSeries);
+        int seriesAdded = 1;
+        for(int i = size+1; i<=13; i++){
+            ArrayList<Integer> temp = (ArrayList<Integer>) allSeries.get(seriesAdded - 1).clone();
+            temp.remove(0);
+            temp.add(i);
+            allSeries.add(temp);
+            seriesAdded ++;
+        }
+        System.out.println("printing all series generated!");
+        for(int i=0;i<allSeries.size(); i++){
+            for(int j = 0;j<allSeries.get(i).size(); j++){
+                System.out.print(allSeries.get(i).get(j) + " ");
+            }
+            System.out.println("");
+        }
+        return allSeries;
+    }
+
+    public ArrayList<ArrayList<Integer>> getAllSeriesContainingSubSeries(ArrayList<ArrayList<Integer>> allSeries, ArrayList<Integer> subSeries) {
+        ArrayList<ArrayList<Integer>> answer = new ArrayList<>();
+        for(int i=0;i<allSeries.size();i++){
+            boolean toAddSeries = true;
+            for(int j = 0;j<subSeries.size(); j++){
+                if(!allSeries.get(i).contains(subSeries.get(j))) {
+                    toAddSeries = false;
+                    break;
+                }
+            }
+            if(toAddSeries) {
+                answer.add(allSeries.get(i));
+            }
+        }
+        System.out.println("printing subset of all series!");
+        for(int i=0;i<answer.size(); i++){
+            for(int j = 0;j<answer.get(i).size(); j++){
+                System.out.print(answer.get(i).get(j) + " ");
+            }
+            System.out.println("");
+        }
+        return answer;
+    }
+
+    public boolean areTwoSeriesEquivalent(ArrayList<Card> series1, ArrayList<Card> series2) {
+        int n1 = series1.size();
+        int n2 = series2.size();
+        if(n1!=n2)
+            return false;
+        ArrayList<Integer> series1WithoutSpecialCards = new ArrayList<>(), series2WithoutSpecialCards = new ArrayList<>();
+        for(int i=0;i< n1;i++){
+            if(series1.get(i).getNumber() != Constants.SPECIAL_CARD) {
+                series1WithoutSpecialCards.add(series1.get(i).getNumber());
+            }
+        }
+        for(int i=0;i< n2;i++){
+            if(series2.get(i).getNumber() != Constants.SPECIAL_CARD) {
+                series2WithoutSpecialCards.add(series2.get(i).getNumber());
+            }
+        }
+        ArrayList<ArrayList<Integer>> allSeries = getAllSeriesOfSize(n1);
+        ArrayList<ArrayList<Integer>> subset1 = getAllSeriesContainingSubSeries(allSeries, series1WithoutSpecialCards);
+        ArrayList<ArrayList<Integer>> finalSubset = getAllSeriesContainingSubSeries(subset1, series2WithoutSpecialCards);
+        if(finalSubset.size() > 0)
+            return true;
+        return false;
+    }
+
+    public boolean toPickCard(ArrayList<Card> playerTurn, ArrayList<Card> lastTurn) {
+        if (playerTurn.size() == 1 || areAllNumbersSame(playerTurn)) {
+            if(lastTurn.size() == 1 || areAllNumbersSame(lastTurn)) {
+                ArrayList<Card> tempCards = new ArrayList<>();
+                for (int i = 0; i<playerTurn.size(); i++){
+                    tempCards.add(playerTurn.get(i));
+                }
+                for (int i=0; i<lastTurn.size(); i++){
+                    tempCards.add(lastTurn.get(i));
+                }
+                return !areAllNumbersSame(tempCards);
+            }
+            else return true;
+        }
+        if(Utils.isSeries(playerTurn)) {
+            if(Utils.isSeries(lastTurn)) {
+                return !areTwoSeriesEquivalent(playerTurn, lastTurn);
+            }
+            else {
+                return true;
+            }
+        }
+        return true;
     }
 }
