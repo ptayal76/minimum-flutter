@@ -182,4 +182,12 @@ public class Utils {
         }
         return true;
     }
+
+    public static ArrayList<Card> cloneListOfCards(ArrayList<Card> cards) {
+        ArrayList<Card> result = new ArrayList<>();
+        for(int i=0;i<cards.size();i++) {
+            result.add(new Card(cards.get(i).getNumber(), cards.get(i).getSuit()));
+        }
+        return result;
+    }
 }

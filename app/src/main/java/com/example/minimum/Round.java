@@ -1,6 +1,7 @@
 package com.example.minimum;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Round {
     private Player players[];
@@ -27,28 +28,73 @@ public class Round {
         if(Utils.isValidTurn(turn)) {
             for(int i=0;i<turn.size();i++){
                 playerCards[playerNumber].remove(turn.get(i));
+                marketCards.add(turn.get(i));
             }
         }
         Utils.printListOfCards(playerCards[playerNumber]);
     }
 
-    public void pickMarketCard(int playerNumber) {
-
+    public void updateLastTurn(ArrayList<Card> turn) {
+        lastTurn = turn;
     }
 
-    public void pickLastTurn(int playerNumber) {
-
+    public void pickMarketCards(int playerNumber) {
+        for(int i=0;i<lastTurn.size();i++) {
+            playerCards[playerNumber].add(lastTurn.get(i));
+            marketCards.remove(lastTurn.get(i));
+        }
+        Utils.printListOfCards(playerCards[playerNumber]);
     }
 
-    public void declareShow(int playerNumber) {
-
+    public void pickRemainingCard(int playerNumber) {
+        if(remainingCards.size() == 0) {
+            mergeMarketCardsInRemainingCards();
+        }
+        playerCards[playerNumber].add(remainingCards.get(0));
+        remainingCards.remove(0);
     }
 
-    public void calculatePlayersScore() {
+    public void mergeMarketCardsInRemainingCards() {
+        for(int i=0;i<lastTurn.size();i++) {
+            marketCards.remove(lastTurn.get(i));
+        }
+        Collections.shuffle(marketCards);
+        remainingCards = Utils.cloneListOfCards(marketCards);
+        marketCards = Utils.cloneListOfCards(lastTurn);
+    }
 
+    public int[] declareShowAndReturnRoundScores(int playerNumber) {
+        int[] playersScore = calculateAllPlayersScore();
+        boolean isPlayerScoreMin = true;
+        for(int i=0;i<playersScore.length;i++){
+            if(i!=playerNumber && playersScore[playerNumber] >= playersScore[i]) {
+                isPlayerScoreMin = false;
+                playersScore[i] = 0;
+            }
+        }
+
+        if(isPlayerScoreMin) {
+            playersScore[playerNumber] = 0;
+        }
+        else {
+            playersScore[playerNumber] = 50;
+        }
+        return playersScore;
+    }
+
+    public int[] calculateAllPlayersScore() {
+        int[] playersScore = new int[players.length];
+        for(int i=0;i<players.length;i++) {
+            playersScore[i] = calculateSinglePlayerScore(i);
+        }
+        return playersScore;
     }
 
     public int calculateSinglePlayerScore(int playerNumber) {
-        return 0;
+        int sum = 0;
+        for(int i=0;i<playerCards[playerNumber].size();i++){
+            sum+=playerCards[playerNumber].get(i).getNumber();
+        }
+        return sum;
     }
 }
