@@ -1,3 +1,5 @@
 <resources>
     <dimen name="fab_margin">16dp</dimen>
+    <dimen name="mainButtonHeight">100dp</dimen>
+    <dimen name="mainButtonWidth">150dp</dimen>
 </resources>

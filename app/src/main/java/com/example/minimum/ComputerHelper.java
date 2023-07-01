@@ -2,7 +2,7 @@ package com.example.minimum;
 
 import java.util.ArrayList;
 
-public class singlePlayerHelper {
+public class ComputerHelper {
     public static ArrayList<Card> makeNextTurnEasy(ArrayList<Card> cards) {
         ArrayList<Card> nextTurn = new ArrayList<>();
         int max_card_number = -1;
