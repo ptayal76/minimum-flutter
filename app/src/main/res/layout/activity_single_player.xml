@@ -15,10 +15,11 @@
 
     <TextView
         android:id="@+id/card1"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         android:layout_marginBottom="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -26,66 +27,72 @@
 
     <TextView
         android:id="@+id/card2"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/card1"
         app:layout_constraintRight_toLeftOf="@id/card3"/>
 
     <TextView
         android:id="@+id/card3"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/card2"
         app:layout_constraintRight_toLeftOf="@id/card4"/>
 
     <TextView
         android:id="@+id/card4"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/card3"
         app:layout_constraintRight_toLeftOf="@id/card5"/>
 
     <TextView
         android:id="@+id/card5"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/card4"
         app:layout_constraintRight_toLeftOf="@id/card6"/>
 
     <TextView
         android:id="@+id/card6"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/card5"
         app:layout_constraintRight_toLeftOf="@id/card7"/>
 
     <TextView
         android:id="@+id/card7"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:textSize="15sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/card6"
         app:layout_constraintRight_toRightOf="parent"/>

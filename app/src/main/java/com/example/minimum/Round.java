@@ -24,6 +24,10 @@ public class Round {
         Utils.printListOfCards(remainingCards);
     }
 
+    public ArrayList<Card>[] getPlayerCards() {
+        return this.playerCards;
+    }
+
     public void playCards(int playerNumber, ArrayList<Card> turn) {
         if(Utils.isValidTurn(turn)) {
             for(int i=0;i<turn.size();i++){

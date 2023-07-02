@@ -2,9 +2,11 @@ package com.example.minimum;
 
 public class Player {
     private String name;
+    private int score;
 
     public Player(String name){
         this.name = name;
+        this.score = 0;
     }
 
     public String getName(){
@@ -13,5 +15,13 @@ public class Player {
 
     public void setName(String name){
         this.name = name;
+    }
+
+    public int getScore(){
+        return this.score;
+    }
+
+    public void setScore(int score){
+        this.score = score;
     }
 }
