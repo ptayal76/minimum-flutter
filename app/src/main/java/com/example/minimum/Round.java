@@ -11,12 +11,15 @@ public class Round {
     private Deck deck;
     private ArrayList<Card> lastTurn;
 
+    private int cardsPerPlayer;
+
     public Round(Player [] players){
         int n = players.length;
         this.players = players;
         deck = new Deck();
-        playerCards = deck.shuffleAndAssignDeckToPlayers(n, 5);
-        remainingCards = deck.getRemainingCardFromPlayerCards(n, 5);
+        cardsPerPlayer = 5;
+        playerCards = deck.shuffleAndAssignDeckToPlayers(n, cardsPerPlayer);
+        remainingCards = deck.getRemainingCardFromPlayerCards(n, cardsPerPlayer);
         marketCards = new ArrayList<>();
         for(int i=0;i<n;i++) {
             Utils.printListOfCards(playerCards[i]);

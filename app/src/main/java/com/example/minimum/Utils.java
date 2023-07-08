@@ -2,9 +2,13 @@ package com.example.minimum;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Objects;
 
 public class Utils {
     public static boolean isValidTurn(ArrayList<Card> turn) {
+        if(Objects.isNull(turn) || turn.size() == 0) {
+            return false;
+        }
         if(turn.size() == 1 || isSeries(turn) || areAllNumbersSame(turn)){
             return true;
         }
@@ -77,6 +81,10 @@ public class Utils {
     }
 
     public static void printListOfCards(ArrayList<Card> cards){
+        if(Objects.isNull(cards)) {
+            System.out.println("empty list");
+            return;
+        }
         for (int i=0;i<cards.size(); i++){
             System.out.print(cards.get(i).getNumber() + cards.get(i).getSuit().getShortNotation() + " ");
         }

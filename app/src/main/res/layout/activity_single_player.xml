@@ -171,7 +171,7 @@
         android:id="@+id/marketCards"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="60dp"
+        android:layout_marginLeft="30dp"
         android:padding="20dp"
         app:layout_constraintBottom_toTopOf="@+id/playAndPickLastTurnButton"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -192,54 +192,64 @@
 
     <TextView
         android:id="@+id/lastTurnCard1"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:gravity="center"
         android:textSize="15sp"
         android:layout_marginLeft="10dp"
         app:layout_constraintTop_toBottomOf="@id/computerPlayer"
         app:layout_constraintBottom_toTopOf="@id/playAndPickLastTurnButton"
+        app:layout_constraintLeft_toRightOf="@id/marketCards"
         app:layout_constraintRight_toLeftOf="@id/lastTurnCard2"/>
 
     <TextView
         android:id="@+id/lastTurnCard2"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:gravity="center"
         android:textSize="15sp"
         app:layout_constraintTop_toBottomOf="@id/computerPlayer"
         app:layout_constraintBottom_toTopOf="@id/playAndPickLastTurnButton"
+        app:layout_constraintLeft_toRightOf="@id/lastTurnCard1"
         app:layout_constraintRight_toLeftOf="@id/lastTurnCard3"/>
 
     <TextView
         android:id="@+id/lastTurnCard3"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:gravity="center"
         android:textSize="15sp"
         app:layout_constraintTop_toBottomOf="@id/computerPlayer"
         app:layout_constraintBottom_toTopOf="@id/playAndPickLastTurnButton"
+        app:layout_constraintLeft_toRightOf="@id/lastTurnCard2"
         app:layout_constraintRight_toLeftOf="@id/lastTurnCard4"/>
 
     <TextView
         android:id="@+id/lastTurnCard4"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:gravity="center"
         android:textSize="15sp"
         app:layout_constraintTop_toBottomOf="@id/computerPlayer"
         app:layout_constraintBottom_toTopOf="@id/playAndPickLastTurnButton"
+        app:layout_constraintLeft_toRightOf="@id/lastTurnCard3"
         app:layout_constraintRight_toLeftOf="@id/lastTurnCard5"/>
 
     <TextView
         android:id="@+id/lastTurnCard5"
-        android:layout_width="50dp"
+        android:layout_width="wrap_content"
+        android:maxWidth="50dp"
         android:layout_height="100dp"
         android:gravity="center"
         android:textSize="15sp"
         android:layout_marginRight="15dp"
         app:layout_constraintTop_toBottomOf="@id/computerPlayer"
         app:layout_constraintBottom_toTopOf="@id/playAndPickLastTurnButton"
+        app:layout_constraintLeft_toRightOf="@id/lastTurnCard4"
         app:layout_constraintRight_toRightOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
