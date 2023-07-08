@@ -28,6 +28,22 @@ public class Round {
         return this.playerCards;
     }
 
+    public void playAndPickLastTurn(int playerNumber, ArrayList<Card> turn) {
+        if(Utils.isValidTurn(turn)) {
+            playCards(playerNumber, turn);
+            pickMarketCards(playerNumber);
+            updateLastTurn(turn);
+        }
+    }
+
+    public void playAndPickNewCard(int playerNumber, ArrayList<Card> turn) {
+        if(Utils.isValidTurn(turn)) {
+            playCards(playerNumber, turn);
+            pickRemainingCard(playerNumber);
+            updateLastTurn(turn);
+        }
+    }
+
     public void playCards(int playerNumber, ArrayList<Card> turn) {
         if(Utils.isValidTurn(turn)) {
             for(int i=0;i<turn.size();i++){
@@ -100,5 +116,9 @@ public class Round {
             sum+=playerCards[playerNumber].get(i).getNumber();
         }
         return sum;
+    }
+
+    public ArrayList<Card> getLastTurn() {
+        return this.lastTurn;
     }
 }

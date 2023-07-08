@@ -3,18 +3,23 @@ package com.example.minimum;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Objects;
 
 public class SinglePlayer extends AppCompatActivity {
 
     public static Activity AcSinglePlayer;
     public static View rootViewShare;
+
+    public ArrayList<Card> selectedCards;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +42,7 @@ public class SinglePlayer extends AppCompatActivity {
         showPlayerCards(round.getPlayerCards(), playerNumber);
 
         ArrayList<TextView> cardViews = getCardViews();
-        ArrayList<Card> selectedCards = new ArrayList<>();
+        selectedCards = new ArrayList<>();
         View.OnClickListener clickListener = new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -53,6 +58,42 @@ public class SinglePlayer extends AppCompatActivity {
         for (TextView cardView : cardViews) {
             cardView.setOnClickListener(clickListener);
         }
+
+        Button playAndPickNewCardButton = findViewById(R.id.playAndPickNewCardButton);
+        playAndPickNewCardButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (Utils.isValidTurn(selectedCards)) {
+                    round.playAndPickNewCard(playerNumber, selectedCards);
+                    selectedCards = new ArrayList<>();
+                    updateLastTurnCardViews();
+                    resetCardViews();
+                    showPlayerCards(round.getPlayerCards(), playerNumber);
+                } else {
+                    Toast.makeText(getApplicationContext(), "Invalid turn. See help if you are confused.", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        Button playAndPickLastTurnButton = findViewById(R.id.playAndPickLastTurnButton);
+        playAndPickLastTurnButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(Objects.nonNull(round.getLastTurn()) && round.getLastTurn().size() > 0) {
+                    if (Utils.isValidTurn(selectedCards)) {
+                        round.playAndPickLastTurn(playerNumber, selectedCards);
+                        selectedCards = new ArrayList<>();
+                        updateLastTurnCardViews();
+                        resetCardViews();
+                        showPlayerCards(round.getPlayerCards(), playerNumber);
+                    } else {
+                        Toast.makeText(getApplicationContext(), "Invalid turn. See help if you are confused.", Toast.LENGTH_LONG).show();
+                    }
+                } else {
+                    Toast.makeText(getApplicationContext(), "There is no last turn.", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
     }
 
     public void toggleCardSelection(ArrayList<Card> selectedCards, TextView cardView, int playerNumber, int cardNumber, ArrayList<Card>[] playerCards) {
@@ -77,6 +118,10 @@ public class SinglePlayer extends AppCompatActivity {
         }
     }
 
+    public void updateLastTurnCardViews() {
+
+    }
+
     public void showPlayerCards(ArrayList<Card>[] playerCards, int playerNumber) {
         int n = playerCards[playerNumber].size();
         ArrayList<TextView> cardViews = getCardViews();
@@ -85,6 +130,18 @@ public class SinglePlayer extends AppCompatActivity {
         }
         for (int i=6;i>=n;i--){
             cardViews.get(i).setWidth(0);
+        }
+    }
+
+    public void resetCardViews() {
+        ArrayList<TextView> cardViews = getCardViews();
+        for(int i=0;i<cardViews.size();i++) {
+            TextView cardView = cardViews.get(i);
+            cardView.setBackgroundResource(0);
+            cardView.setText("");
+            ViewGroup.LayoutParams params = cardView.getLayoutParams();
+            params.width = ViewGroup.LayoutParams.WRAP_CONTENT;
+            cardView.setLayoutParams(params);
         }
     }
 
