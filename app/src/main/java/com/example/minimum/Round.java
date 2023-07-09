@@ -12,6 +12,7 @@ public class Round {
     private ArrayList<Card> lastTurn;
 
     private int cardsPerPlayer;
+    private int currentPlayer;
 
     public Round(Player [] players){
         int n = players.length;
@@ -25,6 +26,7 @@ public class Round {
             Utils.printListOfCards(playerCards[i]);
         }
         Utils.printListOfCards(remainingCards);
+        this.currentPlayer = 0;
     }
 
     public ArrayList<Card>[] getPlayerCards() {
@@ -123,5 +125,20 @@ public class Round {
 
     public ArrayList<Card> getLastTurn() {
         return this.lastTurn;
+    }
+
+    public int getCurrentPlayer() {
+        return this.currentPlayer;
+    }
+
+    public void nextTurn(){
+        System.out.println("in next turn function. Current player " + this.currentPlayer);
+        if (this.currentPlayer == this.players.length - 1) {
+            this.currentPlayer = 0;
+        }
+        else {
+            System.out.println("increasing current player value");
+            this.currentPlayer++;
+        }
     }
 }

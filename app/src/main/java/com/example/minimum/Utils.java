@@ -91,7 +91,7 @@ public class Utils {
         System.out.println("");
     }
 
-    public ArrayList<ArrayList<Integer> > getAllSeriesOfSize(int size) {
+    public static ArrayList<ArrayList<Integer> > getAllSeriesOfSize(int size) {
         ArrayList<ArrayList<Integer> > allSeries = new ArrayList<>();
         if (size<3 || size>13)
             return allSeries;
@@ -118,7 +118,7 @@ public class Utils {
         return allSeries;
     }
 
-    public ArrayList<ArrayList<Integer>> getAllSeriesContainingSubSeries(ArrayList<ArrayList<Integer>> allSeries, ArrayList<Integer> subSeries) {
+    public static ArrayList<ArrayList<Integer>> getAllSeriesContainingSubSeries(ArrayList<ArrayList<Integer>> allSeries, ArrayList<Integer> subSeries) {
         ArrayList<ArrayList<Integer>> answer = new ArrayList<>();
         for(int i=0;i<allSeries.size();i++){
             boolean toAddSeries = true;
@@ -142,7 +142,7 @@ public class Utils {
         return answer;
     }
 
-    public boolean areTwoSeriesEquivalent(ArrayList<Card> series1, ArrayList<Card> series2) {
+    public static boolean areTwoSeriesEquivalent(ArrayList<Card> series1, ArrayList<Card> series2) {
         int n1 = series1.size();
         int n2 = series2.size();
         if(n1!=n2)
@@ -166,7 +166,10 @@ public class Utils {
         return false;
     }
 
-    public boolean toPickCard(ArrayList<Card> playerTurn, ArrayList<Card> lastTurn) {
+    public static boolean toPickCard(ArrayList<Card> playerTurn, ArrayList<Card> lastTurn) {
+        if(Objects.isNull(lastTurn) || lastTurn.size() < 1) {
+            return true;
+        }
         if (playerTurn.size() == 1 || areAllNumbersSame(playerTurn)) {
             if(lastTurn.size() == 1 || areAllNumbersSame(lastTurn)) {
                 ArrayList<Card> tempCards = new ArrayList<>();

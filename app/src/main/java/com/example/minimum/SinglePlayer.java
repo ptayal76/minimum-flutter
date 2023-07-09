@@ -2,6 +2,7 @@ package com.example.minimum;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -9,6 +10,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,6 +23,12 @@ public class SinglePlayer extends AppCompatActivity {
     public static View rootViewShare;
 
     public ArrayList<Card> selectedCards;
+    public ArrayList<Card> currentPlayedTurn;
+    private MutableLiveData<Integer> liveVariable;
+    private CountDownTimer timer;
+
+    private int playerNumber = 0;
+    private int computerPlayer = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,8 +47,10 @@ public class SinglePlayer extends AppCompatActivity {
 
         Game game = new Game(players);
         Round round = game.startRound();
-        int playerNumber = 0;
         showPlayerCards(round.getPlayerCards(), playerNumber);
+        liveVariable =new MutableLiveData<>();
+        liveVariable.setValue(-1);
+        enablePlayAndShowButtons();
 
         ArrayList<TextView> cardViews = getCardViews();
         selectedCards = new ArrayList<>();
@@ -59,45 +70,147 @@ public class SinglePlayer extends AppCompatActivity {
             cardView.setOnClickListener(clickListener);
         }
 
-        Button playAndPickNewCardButton = findViewById(R.id.playAndPickNewCardButton);
-        playAndPickNewCardButton.setOnClickListener(new View.OnClickListener() {
+        liveVariable.observe(SinglePlayer.this, new Observer<Integer>() {
             @Override
-            public void onClick(View view) {
-                if (Utils.isValidTurn(selectedCards)) {
-                    System.out.println("printing selected cards before playing");
-                    Utils.printListOfCards(selectedCards);
-                    System.out.println("printing last turn before playing");
-                    Utils.printListOfCards(round.getLastTurn());
-                    round.playAndPickNewCard(playerNumber, selectedCards);
-                    selectedCards = new ArrayList<>();
-                    updateLastTurnCardViews(round.getLastTurn());
-                    resetCardViews();
-                    showPlayerCards(round.getPlayerCards(), playerNumber);
-                } else {
-                    Toast.makeText(getApplicationContext(), "Invalid turn. See help if you are confused.", Toast.LENGTH_LONG).show();
+            public void onChanged(Integer integer) {
+                System.out.println("live  variable on change triggered! Current player is " + round.getCurrentPlayer());
+                if(round.getCurrentPlayer() == playerNumber) {
+                    Button playButton = findViewById(R.id.play);
+                    playButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            if (Utils.isValidTurn(selectedCards)) {
+                                System.out.println("printing selected cards before playing");
+                                Utils.printListOfCards(selectedCards);
+                                System.out.println("printing last turn before playing");
+                                Utils.printListOfCards(round.getLastTurn());
+
+                                round.playCards(playerNumber, selectedCards);
+                                currentPlayedTurn = Utils.cloneListOfCards(selectedCards);
+                                selectedCards = new ArrayList<>();
+                                if(Utils.toPickCard(currentPlayedTurn, round.getLastTurn())) {
+                                    boolean lastTurnExists = Objects.nonNull(round.getLastTurn()) && round.getLastTurn().size() > 0;
+                                    enablePickButtons(lastTurnExists);
+                                } else {
+                                    Toast.makeText(getApplicationContext(), "Great move! No need to pick card.", Toast.LENGTH_LONG).show();
+                                    changeTurnToComputer(round);
+                                }
+                            } else {
+                                Toast.makeText(getApplicationContext(), "Invalid turn. See help if you are confused.", Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    });
+
+                    Button pickNewCardButton = findViewById(R.id.pickNewCardButton);
+                    pickNewCardButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            round.pickRemainingCard(playerNumber);
+                            round.updateLastTurn(currentPlayedTurn);
+                            updateLastTurnCardViews(round.getLastTurn());
+                            resetCardViews();
+                            showPlayerCards(round.getPlayerCards(), playerNumber);
+                            changeTurnToComputer(round);
+                        }
+                    });
+
+                    Button pickLastTurnButton = findViewById(R.id.pickLastTurnButton);
+                    pickLastTurnButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            if(Objects.nonNull(round.getLastTurn()) && round.getLastTurn().size() > 0) {
+                                round.pickMarketCards(playerNumber);
+                                round.updateLastTurn(currentPlayedTurn);
+                                updateLastTurnCardViews(round.getLastTurn());
+                                resetCardViews();
+                                showPlayerCards(round.getPlayerCards(), playerNumber);
+                                changeTurnToComputer(round);
+                            } else {
+                                Toast.makeText(getApplicationContext(), "There is no last turn.", Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    });
+                }
+                else {
+                    System.out.println("Computer's Turn!!");
+                    timer = new CountDownTimer(3000,100) {
+                        @Override
+                        public void onTick(long millisUntilFinished) {
+
+                        }
+
+                        @Override
+                        public void onFinish() {
+                            System.out.println("Timer finished!!");
+                            ArrayList<Card> computerTurn = ComputerHelper.makeNextTurnEasy(round.getPlayerCards()[1]);
+                            round.playAndPickNewCard(computerPlayer, computerTurn);
+                            updateLastTurnCardViews(round.getLastTurn());
+                            round.nextTurn();
+                            TextView turnMessageView = findViewById(R.id.turnMessage);
+                            enablePlayAndShowButtons();
+                            turnMessageView.setVisibility(View.VISIBLE);
+                            turnMessageView.setText("Computer played and picked a new card.");
+                            CountDownTimer turnMessageTimer = new CountDownTimer(2000, 1000) {
+
+                                @Override
+                                public void onTick(long millisUntilFinished) {
+                                }
+
+                                @Override
+                                public void onFinish() {
+                                    turnMessageView.setVisibility(View.INVISIBLE); //(or GONE)
+                                }
+                            }.start();
+                        }
+                    }.start();
                 }
             }
         });
 
-        Button playAndPickLastTurnButton = findViewById(R.id.playAndPickLastTurnButton);
-        playAndPickLastTurnButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(Objects.nonNull(round.getLastTurn()) && round.getLastTurn().size() > 0) {
-                    if (Utils.isValidTurn(selectedCards)) {
-                        round.playAndPickLastTurn(playerNumber, selectedCards);
-                        selectedCards = new ArrayList<>();
-                        updateLastTurnCardViews(round.getLastTurn());
-                        resetCardViews();
-                        showPlayerCards(round.getPlayerCards(), playerNumber);
-                    } else {
-                        Toast.makeText(getApplicationContext(), "Invalid turn. See help if you are confused.", Toast.LENGTH_LONG).show();
-                    }
-                } else {
-                    Toast.makeText(getApplicationContext(), "There is no last turn.", Toast.LENGTH_LONG).show();
-                }
-            }
-        });
+
+    }
+
+    public void changeTurnToComputer(Round round) {
+        disablePickButtons();
+        round.nextTurn();
+        System.out.println("Changing turn to computer. Changing live variable!");
+        liveVariable.setValue(liveVariable.getValue() + 1);
+    }
+
+    public void togglePlayButton(ArrayList<Card> selectedCards) {
+
+    }
+
+    public void enablePlayAndShowButtons() {
+        Button playButton = findViewById(R.id.play);
+        playButton.setEnabled(true);
+        Button showButton = findViewById(R.id.showButton);
+        if(liveVariable.getValue() == -1) {
+            showButton.setEnabled(false);
+        } else {
+            showButton.setEnabled(true);
+        }
+        disablePickButtons();
+    }
+
+    public void enablePickButtons(boolean lastTurnExists) {
+        Button playButton = findViewById(R.id.play);
+        playButton.setEnabled(false);
+        Button showButton = findViewById(R.id.showButton);
+        showButton.setEnabled(false);
+        Button pickLastTurnButton = findViewById(R.id.pickLastTurnButton);
+        if(lastTurnExists) {
+            pickLastTurnButton.setEnabled(true);
+        }
+        Button pickNewCardButton = findViewById(R.id.pickNewCardButton);
+        pickNewCardButton.setEnabled(true);
+    }
+
+    public void disablePickButtons() {
+        Button pickLastTurnButton = findViewById(R.id.pickLastTurnButton);
+        pickLastTurnButton.setEnabled(false);
+        Button pickNewCardButton = findViewById(R.id.pickNewCardButton);
+        pickNewCardButton.setEnabled(false);
     }
 
     public void toggleCardSelection(ArrayList<Card> selectedCards, TextView cardView, int playerNumber, int cardNumber, ArrayList<Card>[] playerCards) {

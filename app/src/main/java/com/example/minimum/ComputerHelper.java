@@ -15,6 +15,8 @@ public class ComputerHelper {
         }
         if (max_card_index >= 0) {
             nextTurn.add(cards.get(max_card_index));
+        } else {
+            nextTurn.add(cards.get(0));
         }
         return nextTurn;
     }
