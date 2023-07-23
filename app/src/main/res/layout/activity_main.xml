@@ -17,23 +17,16 @@
         android:layout_marginTop="50dp"
         app:srcCompat="@drawable/onlytext" />
 
-    <LinearLayout
-        android:id="@+id/LL2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/main_heading"
-        android:layout_marginBottom="50dp"
-        android:weightSum="2"
-        >
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/main_ll1"
             android:layout_weight="1"
             android:weightSum="2"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/main_heading"
+            android:layout_marginBottom="50dp"
             android:orientation="horizontal">
             <ImageButton
                 android:layout_width="@dimen/mainButtonWidth"
@@ -49,47 +42,13 @@
             <ImageButton
                 android:layout_width="@dimen/mainButtonWidth"
                 android:layout_height="@dimen/mainButtonHeight"
-                android:src="@drawable/main_pass_n_play"
-                android:layout_weight="1"
-                android:scaleType="centerInside"
-                android:adjustViewBounds="true"
-                android:layout_margin="15dp"
-                android:background="@android:color/transparent"
-                android:onClick="onClickMultiPlayerOffline"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/main_ll2"
-            android:weightSum="4"
-            android:layout_weight="1"
-            android:orientation="horizontal">
-            <ImageButton
-                android:layout_width="75dp"
-                android:layout_height="@dimen/mainButtonHeight"
-                android:background="@android:color/transparent"
-                android:layout_weight="1"
-                android:layout_margin="7.5dp"/>
-
-            <ImageButton
-                android:layout_width="@dimen/mainButtonWidth"
-                android:layout_height="@dimen/mainButtonHeight"
                 android:src="@drawable/main_online_button"
-                android:layout_weight="2"
+                android:layout_weight="1"
                 android:scaleType="centerInside"
                 android:adjustViewBounds="true"
-                android:background="@android:color/transparent"
                 android:layout_margin="15dp"
-                android:onClick="onClickMultiPlayerOnline"/>
-            <ImageButton
-                android:layout_width="75dp"
-                android:layout_height="@dimen/mainButtonHeight"
                 android:background="@android:color/transparent"
-                android:layout_weight="1"
-                android:layout_margin="7.5dp"/>
+                android:onClick="onClickMultiPlayerOnline"/>
         </LinearLayout>
-
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
