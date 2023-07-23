@@ -1,8 +1,15 @@
 package com.example.minimum;
 
+import static com.example.minimum.Constants.CURRENT_ROUND_SCORES;
+import static com.example.minimum.Constants.GAME;
+import static com.example.minimum.Constants.IS_OLD_GAME;
+import static com.example.minimum.Constants.TOTAL_SCORES;
+
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -38,15 +45,24 @@ public class SinglePlayer extends AppCompatActivity {
         AcSinglePlayer = this;
         rootViewShare = getWindow().getDecorView().findViewById(R.id.constraint);
 
-        Player user = new Player("You");
-        Player computer = new Player("Computer");
+        Intent currentIntent = getIntent();
+        Boolean isOldGame = currentIntent.getBooleanExtra(IS_OLD_GAME, false);
+        Game game;
+        Round round;
+        if (isOldGame) {
+            Bundle extras = currentIntent.getExtras();
+            game = (Game) extras.get(GAME);
+        }
+        else {
+            Player user = new Player("You");
+            Player computer = new Player("Computer");
+            Player[] players = new Player[2];
+            players[0] = user;
+            players[1] = computer;
+            game = new Game(players);
+        }
+        round = game.startRound();
 
-        Player[] players = new Player[2];
-        players[0] = user;
-        players[1] = computer;
-
-        Game game = new Game(players);
-        Round round = game.startRound();
         showPlayerCards(round.getPlayerCards(), playerNumber);
         liveVariable =new MutableLiveData<>();
         liveVariable.setValue(-1);
@@ -128,6 +144,22 @@ public class SinglePlayer extends AppCompatActivity {
                             } else {
                                 Toast.makeText(getApplicationContext(), "There is no last turn.", Toast.LENGTH_LONG).show();
                             }
+                        }
+                    });
+
+                    Button showButton = findViewById(R.id.showButton);
+                    showButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            Pair<int[], int[]> scoreBoard = game.finishRoundAndReturnRoundAndGameScores(playerNumber);
+                            System.out.println("computers cards:");
+                            Utils.printListOfCards(game.getCurrentRound().getPlayerCards()[1]);
+                            Intent singlePlayerRoundEndIntent = new Intent(SinglePlayer.this, SinglePlayerRoundEnd.class);
+                            singlePlayerRoundEndIntent.putExtra(CURRENT_ROUND_SCORES, scoreBoard.first);
+                            singlePlayerRoundEndIntent.putExtra(TOTAL_SCORES, scoreBoard.second);
+                            singlePlayerRoundEndIntent.putExtra(GAME, game);
+                            startActivity(singlePlayerRoundEndIntent);
+//                            finish();
                         }
                     });
                 }

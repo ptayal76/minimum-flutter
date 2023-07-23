@@ -1,6 +1,8 @@
 package com.example.minimum;
 
-public enum Suit {
+import java.io.Serializable;
+
+public enum Suit implements Serializable {
     PAAN ("Paan", "P"),
     CHIDI ("Chidi", "C"),
     EENT ("Eent", "E"),

@@ -1,6 +1,8 @@
 package com.example.minimum;
 
-public class Card implements Comparable<Card> {
+import java.io.Serializable;
+
+public class Card implements Comparable<Card>, Serializable {
     private int number;
 
     private Suit suit;

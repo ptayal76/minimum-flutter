@@ -1,9 +1,12 @@
 package com.example.minimum;
 
+import static com.example.minimum.Constants.SPECIAL_CARD;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class Round {
+public class Round implements Serializable {
     private Player players[];
     private ArrayList<Card> playerCards[];
     private ArrayList<Card> remainingCards;
@@ -118,7 +121,9 @@ public class Round {
     public int calculateSinglePlayerScore(int playerNumber) {
         int sum = 0;
         for(int i=0;i<playerCards[playerNumber].size();i++){
-            sum+=playerCards[playerNumber].get(i).getNumber();
+            if (playerCards[playerNumber].get(i).getNumber() != SPECIAL_CARD) {
+                sum += playerCards[playerNumber].get(i).getNumber();
+            }
         }
         return sum;
     }
