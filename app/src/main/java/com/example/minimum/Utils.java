@@ -1,5 +1,7 @@
 package com.example.minimum;
 
+import android.content.res.Resources;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Objects;
@@ -116,6 +118,10 @@ public class Utils {
             System.out.println("");
         }
         return allSeries;
+    }
+
+    public static int dpToPx(int dp) {
+        return (int) (dp * Resources.getSystem().getDisplayMetrics().density);
     }
 
     public static ArrayList<ArrayList<Integer>> getAllSeriesContainingSubSeries(ArrayList<ArrayList<Integer>> allSeries, ArrayList<Integer> subSeries) {

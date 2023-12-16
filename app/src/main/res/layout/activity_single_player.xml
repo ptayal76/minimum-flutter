@@ -13,11 +13,11 @@
 <!--        android:layout_width="match_parent"-->
 <!--        android:layout_height="match_parent"/>-->
 
-    <TextView
+    <ImageView
         android:id="@+id/card1"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:gravity="center"
         android:textSize="20sp"
         android:layout_marginBottom="10dp"
@@ -25,11 +25,11 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toLeftOf="@id/card2"/>
 
-    <TextView
+    <ImageView
         android:id="@+id/card2"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:textSize="20sp"
@@ -37,11 +37,11 @@
         app:layout_constraintLeft_toRightOf="@id/card1"
         app:layout_constraintRight_toLeftOf="@id/card3"/>
 
-    <TextView
+    <ImageView
         android:id="@+id/card3"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:textSize="20sp"
@@ -49,11 +49,11 @@
         app:layout_constraintLeft_toRightOf="@id/card2"
         app:layout_constraintRight_toLeftOf="@id/card4"/>
 
-    <TextView
+    <ImageView
         android:id="@+id/card4"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:textSize="20sp"
@@ -61,11 +61,11 @@
         app:layout_constraintLeft_toRightOf="@id/card3"
         app:layout_constraintRight_toLeftOf="@id/card5"/>
 
-    <TextView
+    <ImageView
         android:id="@+id/card5"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:textSize="20sp"
@@ -73,11 +73,11 @@
         app:layout_constraintLeft_toRightOf="@id/card4"
         app:layout_constraintRight_toLeftOf="@id/card6"/>
 
-    <TextView
+    <ImageView
         android:id="@+id/card6"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:textSize="20sp"
@@ -85,11 +85,11 @@
         app:layout_constraintLeft_toRightOf="@id/card5"
         app:layout_constraintRight_toLeftOf="@id/card7"/>
 
-    <TextView
+    <ImageView
         android:id="@+id/card7"
-        android:layout_width="wrap_content"
-        android:maxWidth="50dp"
-        android:layout_height="100dp"
+        android:layout_width="@dimen/main_card_width"
+        android:maxWidth="@dimen/main_card_width"
+        android:layout_height="@dimen/main_card_height"
         android:layout_marginBottom="10dp"
         android:gravity="center"
         android:textSize="20sp"
