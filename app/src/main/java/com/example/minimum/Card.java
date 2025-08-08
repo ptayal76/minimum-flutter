@@ -2,6 +2,7 @@ package com.example.minimum;
 
 import java.io.Serializable;
 import java.util.Locale;
+import java.util.Objects;
 
 public class Card implements Comparable<Card>, Serializable {
     private int number;
@@ -40,5 +41,18 @@ public class Card implements Comparable<Card>, Serializable {
     public int compareTo(Card comparedCard) {
         int comparedNumber = comparedCard.getNumber();
         return this.number - comparedNumber;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Card card = (Card) o;
+        return number == card.number && suit == card.suit;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(number, suit);
     }
 }

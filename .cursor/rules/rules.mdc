@@ -1,0 +1,69 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+Follow the SOLID Principles:
+
+Single Responsibility: Every class/file should have one purpose (UI, logic, model, etc.).
+
+Open/Closed: Code should be open for extension but closed for modification.
+
+Liskov Substitution: Subtypes should be substitutable for their base types.
+
+Interface Segregation: Create specific interfaces instead of one large interface.
+
+Dependency Inversion: Depend on abstractions, not concrete implementations.
+
+Keep Files Small and Focused:
+
+If a widget grows too large or has multiple nested levels, break it into smaller reusable widgets.
+
+Separate UI and Business Logic:
+
+No API calls, data manipulation, or complex logic inside build() methods.
+
+Use service classes, providers, or controllers to handle business logic.
+
+Use a Consistent Folder Structure
+
+Avoid God Classes:
+
+Don't mix concerns (e.g., network logic inside a screen).
+
+Split into separate files: UI widget, logic controller/service, and model.
+
+Use Proper Naming Conventions:
+
+Files: snake_case.dart
+
+Classes/Widgets: PascalCase
+
+Variables/Methods: camelCase
+
+Names should be descriptive and meaningful.
+
+Use Dependency Injection:
+
+Prefer constructor injection or a state management library like Provider, Riverpod, or BLoC.
+
+Avoid hard-coded singletons or direct static calls in widgets.
+
+Avoid Code Duplication and Magic Strings:
+
+Extract repeated values into constants or enums.
+
+Use centralized config or constants files.
+
+Modularize Features:
+
+Every feature should be self-contained: models, services, screens, and widgets should live inside the feature folder.
+
+Promotes encapsulation and scalability.
+
+Use Widgets for UI Reusability:
+
+
+
+
+Extract common UI parts (buttons, cards, inputs) into separate widgets inside shared/widgets/ or feature/widgets/.
